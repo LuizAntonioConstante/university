@@ -1,5 +1,6 @@
 import json
 
+
 def loadData():
     try:
         file = open("flights.json", "r", encoding="utf-8")
@@ -13,6 +14,7 @@ def loadData():
         print("Error loading data file.")
         return {}
 
+
 def saveData(flights):
     try:
         file = open("flights.json", "w", encoding="utf-8")
@@ -20,6 +22,7 @@ def saveData(flights):
         file.close()
     except Exception:
         print("Error saving data file.")
+
 
 def registerFlight(flights):
 
@@ -80,6 +83,26 @@ def registerFlight(flights):
     print(f"FLight {code} registered successfully!")
 
 
+def listFlights(flights):
 
+    print("---LIST AVALIABLE FLIGHTS---")
 
-    print(code)
+    if len(flights) == 0:
+        print("No flights registered yet.")
+        return
+
+    filter = input("Filtered by destination city? (Y/N): ").strip().upper()
+    city = ""
+
+    if filter == "Y":
+        city = input("Enter the destination city: ").strip().title()
+
+    found = False
+
+    for code, info in flights.items():
+        if filter != "Y" or info["destination"] == city:
+            print(f"Code: {code}| {info['origin']} -> {info['destination']} | Price: ${info['price']:.2f} | Seats left: {info['seats']}")
+            found = True
+
+        if not found:
+            print("No flights found for this destination.")

@@ -5,17 +5,28 @@ flights = flight_system.loadData()
 print("--- AERIAL CONTROLLER ---\n")
 
 print("1 - Register Flight")
+print("2 - List Flights")
 
-error = True
+choose = input("\nChoose your option: ")
 
-while error:
+match choose:
+    case "1":
+        flight = flight_system.registerFlight(flights)
 
-    choose = input("\nChoose your option: ")
+    case "2":
+        flight_system.listFlights(flights)
 
-    match choose:
-        case "1":
-            flight = flight_system.registerFlight(flights)
-            error = False
+    case "3":
+        print("Choise 3")
 
-        case _:
-            print("Choose a correct option.")
+    case "4":
+        print("Choise 4")
+
+    case "5":
+        print("Choise 5")
+
+    case "6":
+        print("Choise 6")
+
+    case _:
+        print("Choose a correct option.")
