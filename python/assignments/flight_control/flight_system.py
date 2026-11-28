@@ -26,7 +26,7 @@ def saveData(flights):
 
 def registerFlight(flights):
 
-    print("--- REGISTER NEW FLIGHT ---\n")
+    print("\n--- REGISTER NEW FLIGHT ---\n")
 
     code = input("Enter the flight code: ").strip().upper()
 
@@ -85,7 +85,7 @@ def registerFlight(flights):
 
 def listFlights(flights):
 
-    print("---LIST AVALIABLE FLIGHTS---")
+    print("\n---LIST AVALIABLE FLIGHTS---")
 
     if len(flights) == 0:
         print("No flights registered yet.")
@@ -106,3 +106,80 @@ def listFlights(flights):
 
         if not found:
             print("No flights found for this destination.")
+
+
+def buyTicket(flights):
+
+    print("\n---BUY TICKETS---")
+
+    if len(flights) == 0:
+        print("Canceled: No flights registered yet.")
+        return
+
+    flight_code = input("Enter the desired flight code: ").upper().strip()
+
+    try:
+        flight = flights[flight_code]
+    except KeyError:
+        print("Canceled: Flight code not found.")
+        return
+
+    if flight["seats"] <= 0:
+        print("Canceled: No seats avaliable on this flight.")
+        return
+
+    name = input("Passager name: ").strip().title()
+    if name == "":
+            print("Canceled: Name is required.")
+            return
+
+    cpf = validateCPF()
+
+    for p in flight["passengers"]:
+        if p["cpf"] == cpf:
+            print("Canceled: This CPF already has a ticket for this flight.")
+            return
+
+    passenger = {
+        "name": name,
+        "cpf": cpf
+    }
+
+    flight["passengers"].append(passenger.copy())
+    flight["seats"] = flight["seats"] - 1
+
+    saveData(flights)
+    print(f"Ticket confirmed for {name} (CPF: {cpf}) on flight {flight_code}!")
+
+
+def repeat():
+    while True:
+        choice = input("Do you want return to menu? (Y/N): ").strip().upper()
+        if choice == "Y":
+            return False
+
+        elif choice == "N":
+            return True
+
+        else:
+            print("Invalid option! Type Y or N.")
+
+def validateCPF():
+    while True:
+        cpf = input("Passenger CPF (11 numbers): ").strip()
+        
+        if len(cpf) != 11:
+            print("Error: CPF must have exactly 11 digits.")
+            continue
+
+        only_numbers = True
+        for char in cpf:
+            if char not in "0123456789":
+                only_numbers = False
+                break
+
+        if not only_numbers:
+            print("Error: CPF must contain only numbers.")
+        else:
+            return cpf
+

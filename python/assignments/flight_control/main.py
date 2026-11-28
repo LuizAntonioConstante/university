@@ -2,31 +2,47 @@ import flight_system
 
 flights = flight_system.loadData()
 
-print("--- AERIAL CONTROLLER ---\n")
+while True:
+    keep_running = True
 
-print("1 - Register Flight")
-print("2 - List Flights")
+    print("\n--- AERIAL CONTROLLER ---\n")
 
-choose = input("\nChoose your option: ")
+    print("1 - Register Flight")
+    print("2 - List Flights")
+    print("3 - Buy Tickets")
 
-match choose:
-    case "1":
-        flight = flight_system.registerFlight(flights)
 
-    case "2":
-        flight_system.listFlights(flights)
 
-    case "3":
-        print("Choise 3")
+    print("6 - Exit")
 
-    case "4":
-        print("Choise 4")
+    choose = input("\nChoose your option: ")
 
-    case "5":
-        print("Choise 5")
+    match choose:
+        case "1":
+            while keep_running:
+                flight = flight_system.registerFlight(flights)
+                keep_running = flight_system.repeat()
 
-    case "6":
-        print("Choise 6")
+        case "2":
+            while keep_running:
+                flight_system.listFlights(flights)
+                keep_running = flight_system.repeat()
 
-    case _:
-        print("Choose a correct option.")
+        case "3":
+            while keep_running:
+                flight_system.buyTicket(flights)
+                keep_running = flight_system.repeat()
+            
+
+        case "4":
+            print("Choise 4")
+
+        case "5":
+            print("Choise 5")
+
+        case "6":
+            print("Exiting the program...")
+            break
+
+        case _:
+            print("Choose a correct option.")
