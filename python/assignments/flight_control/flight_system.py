@@ -183,3 +183,80 @@ def validateCPF():
         else:
             return cpf
 
+def cancelTicket(flights):
+    print("\n--- CANCEL TICKET ---")
+
+    if len(flights) == 0:
+        print("Canceled: No flights registered yet.")
+        return
+
+    flight_code = input("Enter the flight code: ").upper().strip()
+
+    try:
+        flight = flights[flight_code]
+    except KeyError:
+        print("Canceled: Flight code not found.")
+        return
+
+    if len(flight["passengers"]) == 0:
+        print("Canceled: There are no passengers on this flight.")
+        return
+
+    cpf = validateCPF()
+    passengers_list = flight["passengers"]
+    index = -1
+
+    for i in range(len(passengers_list)):
+        if passengers_list[i]["cpf"] == cpf:
+            index = i
+            break
+
+    try:
+        if index == -1:
+            passengers_list.pop(len(passengers_list))
+        removed = passengers_list.pop(index)
+        flight["seats"] = flight["seats"] + 1
+        saveData(flights)
+        print(f"Ticket for {removed['name']} (CPF: {cpf}) canceled! 1 seat returned to flight {flight_code}.")
+    except IndexError:
+        print("Canceled: No reservation found for this CPF on this flight.")
+
+
+def generateReport(flights):
+    print("\n--- GENERATE REPORT ---")
+
+    if len(flights) == 0:
+        print("Canceled: No flights registered.")
+        return
+
+    try:
+        file = open("sales_report.txt", "w", encoding="utf-8")
+        file.write("FLIGHT SALES REPORT\n")
+        file.write("---------------------------------\n\n")
+
+        total = 0
+
+        for code, info in flights.items():
+            sold = len(info["passengers"])
+            sub = sold * info["price"]
+            total = total + sub
+
+            file.write(f"Flight: {code} ({info['origin']} -> {info['destination']})\n")
+            file.write(f"Price: ${info['price']:.2f} | Seats left: {info['seats']}\n")
+            file.write(f"Sold: {sold} | Subtotal: ${sub:.2f}\n")
+            file.write("Passengers:\n")
+
+            if sold == 0:
+                file.write("  None.\n")
+            else:
+                for p in info["passengers"]:
+                    file.write(f"  - {p['name']} (CPF: {p['cpf']})\n")
+
+            file.write("\n---------------------------------\n\n")
+
+        file.write(f"TOTAL: ${total:.2f}\n")
+        file.close()
+        print("Report saved in 'sales_report.txt'!")
+    except Exception as e:
+        print(f"Error creating report: {e}")
+

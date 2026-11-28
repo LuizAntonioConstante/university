@@ -10,9 +10,8 @@ while True:
     print("1 - Register Flight")
     print("2 - List Flights")
     print("3 - Buy Tickets")
-
-
-
+    print("4 - Cancel Tickets")
+    print("5 - Generate Report")
     print("6 - Exit")
 
     choose = input("\nChoose your option: ")
@@ -33,12 +32,15 @@ while True:
                 flight_system.buyTicket(flights)
                 keep_running = flight_system.repeat()
             
-
         case "4":
-            print("Choise 4")
+            while keep_running:
+                flight_system.cancelTicket(flights)
+                keep_running = flight_system.repeat()
 
         case "5":
-            print("Choise 5")
+            while keep_running:
+                flight_system.generateReport(flights)
+                keep_running = flight_system.repeat()
 
         case "6":
             print("Exiting the program...")
